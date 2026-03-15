@@ -1,24 +1,24 @@
 ---
 name: copilot-sdk
-description: Build agentic applications with GitHub Copilot SDK. Use when embedding AI agents in apps, creating custom tools, implementing streaming responses, managing sessions, connecting to MCP servers, or creating custom agents. Triggers on Copilot SDK, GitHub SDK, agentic app, embed Copilot, programmable agent, MCP server, custom agent.
+description: 使用 GitHub Copilot SDK 建置代理式應用程式。適用於在應用程式中嵌入 AI 代理、建立自訂工具、實作串流回應、管理工作階段、連線 MCP 伺服器或建立自訂代理。觸發詞：Copilot SDK、GitHub SDK、agentic app、embed Copilot、programmable agent、MCP server、custom agent。
 ---
 
 # GitHub Copilot SDK
 
-Embed Copilot's agentic workflows in any application using Python, TypeScript, Go, or .NET.
+使用 Python、TypeScript、Go 或 .NET 在任何應用程式中嵌入 Copilot 的代理式工作流程。
 
-## Overview
+## 概覽
 
-The GitHub Copilot SDK exposes the same engine behind Copilot CLI: a production-tested agent runtime you can invoke programmatically. No need to build your own orchestration - you define agent behavior, Copilot handles planning, tool invocation, file edits, and more.
+GitHub Copilot SDK 暴露與 Copilot CLI 相同的引擎：可在正式環境中驗證的代理執行階段，可透過程式呼叫。無需自行建置編排流程，你只要定義代理行為，Copilot 便會負責規劃、工具呼叫、檔案編輯等。
 
-## Prerequisites
+## 先決條件
 
-1. **GitHub Copilot CLI** installed and authenticated ([Installation guide](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli))
-2. **Language runtime**: Node.js 18+, Python 3.8+, Go 1.21+, or .NET 8.0+
+1. **已安裝並完成驗證的 GitHub Copilot CLI**（[安裝指南](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli)）
+2. **語言執行環境**：Node.js 18+、Python 3.8+、Go 1.21+ 或 .NET 8.0+
 
-Verify CLI: `copilot --version`
+驗證 CLI：`copilot --version`
 
-## Installation
+## 安裝
 
 ### Node.js/TypeScript
 ```bash
@@ -45,7 +45,7 @@ dotnet new console -n CopilotDemo && cd CopilotDemo
 dotnet add package GitHub.Copilot.SDK
 ```
 
-## Quick Start
+## 快速開始
 
 ### TypeScript
 ```typescript
@@ -61,7 +61,7 @@ await client.stop();
 process.exit(0);
 ```
 
-Run: `npx tsx index.ts`
+執行：`npx tsx index.ts`
 
 ### Python
 ```python
@@ -125,11 +125,11 @@ var response = await session.SendAndWaitAsync(new MessageOptions { Prompt = "Wha
 Console.WriteLine(response?.Data.Content);
 ```
 
-Run: `dotnet run`
+執行：`dotnet run`
 
-## Streaming Responses
+## 串流回應
 
-Enable real-time output for better UX:
+啟用即時輸出以提供更好的使用者體驗：
 
 ### TypeScript
 ```typescript
@@ -224,12 +224,12 @@ session.On(ev =>
 await session.SendAndWaitAsync(new MessageOptions { Prompt = "Tell me a short joke" });
 ```
 
-## Custom Tools
+## 自訂工具
 
-Define tools that Copilot can invoke during reasoning. When you define a tool, you tell Copilot:
-1. **What the tool does** (description)
-2. **What parameters it needs** (schema)
-3. **What code to run** (handler)
+定義 Copilot 在推理期間可呼叫的工具。當你定義工具時，需要告訴 Copilot：
+1. **工具的用途**（描述）
+2. **所需參數**（結構描述）
+3. **要執行的程式碼**（處理器）
 
 ### TypeScript (JSON Schema)
 ```typescript
@@ -382,19 +382,19 @@ await using var session = await client.CreateSessionAsync(new SessionConfig
 });
 ```
 
-## How Tools Work
+## 工具運作方式
 
-When Copilot decides to call your tool:
-1. Copilot sends a tool call request with the parameters
-2. The SDK runs your handler function
-3. The result is sent back to Copilot
-4. Copilot incorporates the result into its response
+當 Copilot 決定呼叫你的工具時：
+1. Copilot 會以參數送出工具呼叫請求
+2. SDK 會執行你的處理器函式
+3. 結果會回傳給 Copilot
+4. Copilot 會將結果納入回應
 
-Copilot decides when to call your tool based on the user's question and your tool's description.
+Copilot 會依據使用者問題與工具描述來決定是否呼叫你的工具。
 
-## Interactive CLI Assistant
+## 互動式 CLI 助手
 
-Build a complete interactive assistant:
+建立完整的互動式助手：
 
 ### TypeScript
 ```typescript
@@ -515,9 +515,9 @@ async def main():
 asyncio.run(main())
 ```
 
-## MCP Server Integration
+## MCP 伺服器整合
 
-Connect to MCP (Model Context Protocol) servers for pre-built tools. Connect to GitHub's MCP server for repository, issue, and PR access:
+連線至 MCP（Model Context Protocol）伺服器以使用預建工具。連線 GitHub 的 MCP 伺服器以存取儲存庫、議題與 PR：
 
 ### TypeScript
 ```typescript
@@ -574,9 +574,9 @@ await using var session = await client.CreateSessionAsync(new SessionConfig
 });
 ```
 
-## Custom Agents
+## 自訂代理
 
-Define specialized AI personas for specific tasks:
+定義針對特定任務的專屬 AI 人設：
 
 ### TypeScript
 ```typescript
@@ -604,9 +604,9 @@ session = await client.create_session({
 })
 ```
 
-## System Message
+## 系統訊息
 
-Customize the AI's behavior and personality:
+自訂 AI 的行為與個性：
 
 ### TypeScript
 ```typescript
@@ -628,16 +628,16 @@ session = await client.create_session({
 })
 ```
 
-## External CLI Server
+## 外部 CLI 伺服器
 
-Run the CLI in server mode separately and connect the SDK to it. Useful for debugging, resource sharing, or custom environments.
+將 CLI 以伺服器模式獨立執行，並讓 SDK 連線。適用於除錯、資源共享或自訂環境。
 
-### Start CLI in Server Mode
+### 以伺服器模式啟動 CLI
 ```bash
 copilot --server --port 4321
 ```
 
-### Connect SDK to External Server
+### 連線 SDK 到外部伺服器
 
 #### TypeScript
 ```typescript
@@ -681,54 +681,54 @@ using var client = new CopilotClient(new CopilotClientOptions
 await using var session = await client.CreateSessionAsync(new SessionConfig { Model = "gpt-4.1" });
 ```
 
-**Note:** When `cliUrl` is provided, the SDK will not spawn or manage a CLI process - it only connects to the existing server.
+**注意：** 當提供 `cliUrl` 時，SDK 不會啟動或管理 CLI 行程，只會連線到既有伺服器。
 
-## Event Types
+## 事件類型
 
-| Event | Description |
+| 事件 | 說明 |
 |-------|-------------|
-| `user.message` | User input added |
-| `assistant.message` | Complete model response |
-| `assistant.message_delta` | Streaming response chunk |
-| `assistant.reasoning` | Model reasoning (model-dependent) |
-| `assistant.reasoning_delta` | Streaming reasoning chunk |
-| `tool.execution_start` | Tool invocation started |
-| `tool.execution_complete` | Tool execution finished |
-| `session.idle` | No active processing |
-| `session.error` | Error occurred |
+| `user.message` | 使用者輸入已加入 |
+| `assistant.message` | 完整模型回應 |
+| `assistant.message_delta` | 串流回應區塊 |
+| `assistant.reasoning` | 模型推理（依模型而定） |
+| `assistant.reasoning_delta` | 串流推理區塊 |
+| `tool.execution_start` | 工具呼叫開始 |
+| `tool.execution_complete` | 工具執行完成 |
+| `session.idle` | 無進行中的處理 |
+| `session.error` | 發生錯誤 |
 
-## Client Configuration
+## 用戶端設定
 
-| Option | Description | Default |
+| 選項 | 說明 | 預設值 |
 |--------|-------------|---------|
-| `cliPath` | Path to Copilot CLI executable | System PATH |
-| `cliUrl` | Connect to existing server (e.g., "localhost:4321") | None |
-| `port` | Server communication port | Random |
-| `useStdio` | Use stdio transport instead of TCP | true |
-| `logLevel` | Logging verbosity | "info" |
-| `autoStart` | Launch server automatically | true |
-| `autoRestart` | Restart on crashes | true |
-| `cwd` | Working directory for CLI process | Inherited |
+| `cliPath` | Copilot CLI 可執行檔路徑 | 系統 PATH |
+| `cliUrl` | 連線至既有伺服器（例如 "localhost:4321"） | 無 |
+| `port` | 伺服器通訊埠 | 隨機 |
+| `useStdio` | 使用 stdio 傳輸而非 TCP | true |
+| `logLevel` | 記錄層級 | "info" |
+| `autoStart` | 自動啟動伺服器 | true |
+| `autoRestart` | 當機時自動重啟 | true |
+| `cwd` | CLI 行程的工作目錄 | 繼承 |
 
-## Session Configuration
+## 工作階段設定
 
-| Option | Description |
+| 選項 | 說明 |
 |--------|-------------|
-| `model` | LLM to use ("gpt-4.1", "claude-sonnet-4.5", etc.) |
-| `sessionId` | Custom session identifier |
-| `tools` | Custom tool definitions |
-| `mcpServers` | MCP server connections |
-| `customAgents` | Custom agent personas |
-| `systemMessage` | Override default system prompt |
-| `streaming` | Enable incremental response chunks |
-| `availableTools` | Whitelist of permitted tools |
-| `excludedTools` | Blacklist of disabled tools |
+| `model` | 要使用的 LLM（"gpt-4.1"、"claude-sonnet-4.5" 等） |
+| `sessionId` | 自訂工作階段識別碼 |
+| `tools` | 自訂工具定義 |
+| `mcpServers` | MCP 伺服器連線 |
+| `customAgents` | 自訂代理人設 |
+| `systemMessage` | 覆寫預設系統提示 |
+| `streaming` | 啟用增量回應區塊 |
+| `availableTools` | 允許的工具白名單 |
+| `excludedTools` | 停用工具黑名單 |
 
-## Session Persistence
+## 工作階段保存
 
-Save and resume conversations across restarts:
+跨重啟保存並續用對話：
 
-### Create with Custom ID
+### 使用自訂 ID 建立
 ```typescript
 const session = await client.createSession({
     sessionId: "user-123-conversation",
@@ -736,19 +736,19 @@ const session = await client.createSession({
 });
 ```
 
-### Resume Session
+### 繼續工作階段
 ```typescript
 const session = await client.resumeSession("user-123-conversation");
 await session.send({ prompt: "What did we discuss earlier?" });
 ```
 
-### List and Delete Sessions
+### 列出並刪除工作階段
 ```typescript
 const sessions = await client.listSessions();
 await client.deleteSession("old-session-id");
 ```
 
-## Error Handling
+## 錯誤處理
 
 ```typescript
 try {
@@ -771,7 +771,7 @@ try {
 }
 ```
 
-## Graceful Shutdown
+## 優雅關閉
 
 ```typescript
 process.on("SIGINT", async () => {
@@ -781,9 +781,9 @@ process.on("SIGINT", async () => {
 });
 ```
 
-## Common Patterns
+## 常見模式
 
-### Multi-turn Conversation
+### 多輪對話
 ```typescript
 const session = await client.createSession({ model: "gpt-4.1" });
 
@@ -792,7 +792,7 @@ await session.sendAndWait({ prompt: "What's my name?" });
 // Response: "Your name is Alice"
 ```
 
-### File Attachments
+### 檔案附件
 ```typescript
 await session.send({
     prompt: "Analyze this file",
@@ -804,7 +804,7 @@ await session.send({
 });
 ```
 
-### Abort Long Operations
+### 中止長時間作業
 ```typescript
 const timeoutId = setTimeout(() => {
     session.abort();
@@ -817,25 +817,25 @@ session.on((event) => {
 });
 ```
 
-## Available Models
+## 可用模型
 
-Query available models at runtime:
+在執行階段查詢可用模型：
 
 ```typescript
 const models = await client.getModels();
 // Returns: ["gpt-4.1", "gpt-4o", "claude-sonnet-4.5", ...]
 ```
 
-## Best Practices
+## 最佳實務
 
-1. **Always cleanup**: Use `try-finally` or `defer` to ensure `client.stop()` is called
-2. **Set timeouts**: Use `sendAndWait` with timeout for long operations
-3. **Handle events**: Subscribe to error events for robust error handling
-4. **Use streaming**: Enable streaming for better UX on long responses
-5. **Persist sessions**: Use custom session IDs for multi-turn conversations
-6. **Define clear tools**: Write descriptive tool names and descriptions
+1. **務必清理**：使用 `try-finally` 或 `defer` 確保呼叫 `client.stop()`
+2. **設定逾時**：長時間作業使用 `sendAndWait` 搭配逾時
+3. **處理事件**：訂閱錯誤事件以強化錯誤處理
+4. **使用串流**：對長回應啟用串流以改善使用體驗
+5. **保存工作階段**：多輪對話使用自訂工作階段 ID
+6. **明確定義工具**：撰寫清楚的工具名稱與描述
 
-## Architecture
+## 架構
 
 ```
 Your Application
@@ -847,17 +847,17 @@ Your Application
   GitHub (models, auth)
 ```
 
-The SDK manages the CLI process lifecycle automatically. All communication happens via JSON-RPC over stdio or TCP.
+SDK 會自動管理 CLI 行程的生命週期。所有通訊皆透過 JSON-RPC 於 stdio 或 TCP 上進行。
 
-## Resources
+## 資源
 
-- **GitHub Repository**: https://github.com/github/copilot-sdk
-- **Getting Started Tutorial**: https://github.com/github/copilot-sdk/blob/main/docs/tutorials/first-app.md
-- **GitHub MCP Server**: https://github.com/github/github-mcp-server
-- **MCP Servers Directory**: https://github.com/modelcontextprotocol/servers
-- **Cookbook**: https://github.com/github/copilot-sdk/tree/main/cookbook
-- **Samples**: https://github.com/github/copilot-sdk/tree/main/samples
+- **GitHub Repository**：https://github.com/github/copilot-sdk
+- **Getting Started Tutorial**：https://github.com/github/copilot-sdk/blob/main/docs/tutorials/first-app.md
+- **GitHub MCP Server**：https://github.com/github/github-mcp-server
+- **MCP Servers Directory**：https://github.com/modelcontextprotocol/servers
+- **Cookbook**：https://github.com/github/copilot-sdk/tree/main/cookbook
+- **Samples**：https://github.com/github/copilot-sdk/tree/main/samples
 
-## Status
+## 狀態
 
-This SDK is in **Technical Preview** and may have breaking changes. Not recommended for production use yet.
+此 SDK 目前為**技術預覽**，可能會有破壞性變更，尚不建議用於生產環境。
