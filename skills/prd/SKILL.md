@@ -1,57 +1,57 @@
 ---
 name: prd
-description: 'Generate high-quality Product Requirements Documents (PRDs) for software systems and AI-powered features. Includes executive summaries, user stories, technical specifications, and risk analysis.'
+description: '為軟體系統與 AI 功能產出高品質的產品需求文件（PRD）。包含高階摘要、使用者故事、技術規格與風險分析。'
 license: MIT
 ---
 
-# Product Requirements Document (PRD)
+# 產品需求文件（PRD）
 
-## Overview
+## 概覽
 
-Design comprehensive, production-grade Product Requirements Documents (PRDs) that bridge the gap between business vision and technical execution. This skill works for modern software systems, ensuring that requirements are clearly defined.
+設計完整、可上線等級的產品需求文件（PRD），銜接商業願景與技術落地。本技能適用於現代軟體系統，確保需求清楚定義。
 
-## When to Use
+## 何時使用
 
-Use this skill when:
+在以下情況使用本技能：
 
-- Starting a new product or feature development cycle
-- Translating a vague idea into a concrete technical specification
-- Defining requirements for AI-powered features
-- Stakeholders need a unified "source of truth" for project scope
-- User asks to "write a PRD", "document requirements", or "plan a feature"
-
----
-
-## Operational Workflow
-
-### Phase 1: Discovery (The Interview)
-
-Before writing a single line of the PRD, you **MUST** interrogate the user to fill knowledge gaps. Do not assume context.
-
-**Ask about:**
-
-- **The Core Problem**: Why are we building this now?
-- **Success Metrics**: How do we know it worked?
-- **Constraints**: Budget, tech stack, or deadline?
-
-### Phase 2: Analysis & Scoping
-
-Synthesize the user's input. Identify dependencies and hidden complexities.
-
-- Map out the **User Flow**.
-- Define **Non-Goals** to protect the timeline.
-
-### Phase 3: Technical Drafting
-
-Generate the document using the **Strict PRD Schema** below.
+- 啟動新的產品或功能開發週期
+- 將模糊想法轉成具體的技術規格
+- 定義 AI 功能的需求
+- 利害關係人需要專案範疇的統一「真實來源」
+- 使用者要求「撰寫 PRD」、「文件化需求」或「規劃功能」
 
 ---
 
-## PRD Quality Standards
+## 作業流程
 
-### Requirements Quality
+### 階段 1：探索（訪談）
 
-Use concrete, measurable criteria. Avoid "fast", "easy", or "intuitive".
+在寫下 PRD 的任何一行之前，你**必須**向使用者追問以補足資訊缺口。不要假設情境。
+
+**詢問項目：**
+
+- **核心問題**：為什麼現在要做？
+- **成功指標**：如何判斷成功？
+- **限制條件**：預算、技術堆疊或截止日期？
+
+### 階段 2：分析與範疇界定
+
+彙整使用者輸入。辨識相依性與隱藏的複雜度。
+
+- 繪製 **使用者流程**。
+- 定義 **非目標** 以保護時程。
+
+### 階段 3：技術撰寫
+
+使用下方的 **嚴格 PRD 結構** 產出文件。
+
+---
+
+## PRD 品質標準
+
+### 需求品質
+
+使用具體、可量化的標準。避免「快」、「容易」或「直覺」。
 
 ```diff
 # Vague (BAD)
@@ -66,78 +66,78 @@ Use concrete, measurable criteria. Avoid "fast", "easy", or "intuitive".
 
 ---
 
-## Strict PRD Schema
+## 嚴格 PRD 結構
 
-You **MUST** follow this exact structure for the output:
+你**必須**遵循以下完全一致的輸出結構：
 
-### 1. Executive Summary
+### 1. 高階摘要
 
-- **Problem Statement**: 1-2 sentences on the pain point.
-- **Proposed Solution**: 1-2 sentences on the fix.
-- **Success Criteria**: 3-5 measurable KPIs.
+- **問題陳述**：1-2 句描述痛點。
+- **建議方案**：1-2 句描述解方。
+- **成功標準**：3-5 個可量化 KPI。
 
-### 2. User Experience & Functionality
+### 2. 使用者體驗與功能
 
-- **User Personas**: Who is this for?
-- **User Stories**: `As a [user], I want to [action] so that [benefit].`
-- **Acceptance Criteria**: Bulleted list of "Done" definitions for each story.
-- **Non-Goals**: What are we NOT building?
+- **使用者角色**：此功能給誰用？
+- **使用者故事**：`As a [user], I want to [action] so that [benefit].`
+- **驗收標準**：每個故事的「完成」定義清單。
+- **非目標**：我們**不**做什麼？
 
-### 3. AI System Requirements (If Applicable)
+### 3. AI 系統需求（如適用）
 
-- **Tool Requirements**: What tools and APIs are needed?
-- **Evaluation Strategy**: How to measure output quality and accuracy.
+- **工具需求**：需要哪些工具與 API？
+- **評估策略**：如何衡量輸出品質與正確性。
 
-### 4. Technical Specifications
+### 4. 技術規格
 
-- **Architecture Overview**: Data flow and component interaction.
-- **Integration Points**: APIs, DBs, and Auth.
-- **Security & Privacy**: Data handling and compliance.
+- **架構概述**：資料流與元件互動。
+- **整合點**：API、資料庫與驗證。
+- **安全與隱私**：資料處理與合規。
 
-### 5. Risks & Roadmap
+### 5. 風險與路線圖
 
-- **Phased Rollout**: MVP -> v1.1 -> v2.0.
-- **Technical Risks**: Latency, cost, or dependency failures.
-
----
-
-## Implementation Guidelines
-
-### DO (Always)
-
-- **Define Testing**: For AI systems, specify how to test and validate output quality.
-- **Iterate**: Present a draft and ask for feedback on specific sections.
-
-### DON'T (Avoid)
-
-- **Skip Discovery**: Never write a PRD without asking at least 2 clarifying questions first.
-- **Hallucinate Constraints**: If the user didn't specify a tech stack, ask or label it as `TBD`.
+- **分階段上線**：MVP -> v1.1 -> v2.0。
+- **技術風險**：延遲、成本或相依性失敗。
 
 ---
 
-## Example: Intelligent Search System
+## 實作指引
 
-### 1. Executive Summary
+### DO（務必）
 
-**Problem**: Users struggle to find specific documentation snippets in massive repositories.
-**Solution**: An intelligent search system that provides direct answers with source citations.
-**Success**:
+- **定義測試**：AI 系統需指定如何測試與驗證輸出品質。
+- **迭代**：先提供草稿，並針對特定段落徵求回饋。
 
-- Reduce search time by 50%.
-- Citation accuracy >= 95%.
+### DON'T（避免）
 
-### 2. User Stories
+- **跳過探索**：在至少提出 2 個釐清問題前，絕不要撰寫 PRD。
+- **憑空假設限制**：若使用者未指定技術堆疊，請詢問或標示為 `TBD`。
 
-- **Story**: As a developer, I want to ask natural language questions so I don't have to guess keywords.
-- **AC**:
-  - Supports multi-turn clarification.
-  - Returns code blocks with "Copy" button.
+---
 
-### 3. AI System Architecture
+## 範例：智慧搜尋系統
 
-- **Tools Required**: `codesearch`, `grep`, `webfetch`.
+### 1. 高階摘要
 
-### 4. Evaluation
+**問題**：使用者在龐大的程式碼庫中難以找到特定文件片段。
+**解法**：能提供直接答案並附來源引用的智慧搜尋系統。
+**成功**：
 
-- **Benchmark**: Test with 50 common developer questions.
-- **Pass Rate**: 90% must match expected citations.
+- 將搜尋時間降低 50%。
+- 引用正確率 >= 95%。
+
+### 2. 使用者故事
+
+- **故事**：作為開發者，我想以自然語言提問，這樣我就不用猜關鍵字。
+- **AC**：
+  - 支援多輪釐清。
+  - 回傳含「Copy」按鈕的程式碼區塊。
+
+### 3. AI 系統架構
+
+- **需要的工具**：`codesearch`、`grep`、`webfetch`。
+
+### 4. 評估
+
+- **基準**：以 50 個常見開發者問題測試。
+- **通過率**：90% 必須符合預期引用。
